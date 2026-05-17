@@ -1,19 +1,17 @@
 #hero {
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 100px 50px;
   min-height: 600px;
-  gap: 20px;
   position: relative;
+  padding: 50px 20px;
 
   &::after,
   &::before {
     content: '';
     position: absolute;
-    background-color: var(--border);
+    background-color: var(--sec-bg);
     height: 100%;
     bottom: 0;
   }
@@ -41,67 +39,82 @@
     }
   }
 
-  h1 {
-    background-image: linear-gradient(to left, var(--sec-color), var(--pri-color));
-    background-clip: text;
-    color: transparent;
-    font-family: var(--heading);
-    font-weight: 700;
-    letter-spacing: -2px;
-    line-height: 1.2;
-    font-size: var(--h1);
-    text-wrap: balance;
-    position: relative;
-    animation: fade-in-up 0.5s 0.4s both;
-  }
+  .hero-content {
+    backdrop-filter: blur(10px);
+    padding: 70px 40px;
+    box-shadow: var(--shadow);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 800px;
+    min-height: 400px;
+    place-content: center;
+    animation: appear 0.5s both;
 
-  .description {
-    color: var(--color);
-    font-size: var(--text);
-    font-family: var(--font);
-    font-weight: 300;
-    text-wrap: pretty;
-    margin-top: 10px;
-    width: 650px;
-    max-width: 100%;
-    animation: fade-in-right 0.5s 0.6s both;
-
-    span {
+    h1 {
       background-image: linear-gradient(to left, var(--sec-color), var(--pri-color));
       background-clip: text;
       color: transparent;
       font-family: var(--heading);
       font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1.2;
+      font-size: var(--h1);
+      text-wrap: balance;
+      position: relative;
+      animation: fade-in-up 0.5s 0.5s both;
     }
-  }
 
-  .buttons {
-    margin-top: 15px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    animation: fade-in-down 0.5s 1s both;
+    .description {
+      color: var(--color);
+      font-size: var(--text);
+      font-family: var(--font);
+      margin: auto;
+      font-weight: 300;
+      text-wrap: pretty;
+      margin-top: 30px;
+      padding: 10px;
+      width: 650px;
+      max-width: 100%;
+      backdrop-filter: blur(8px);
+      animation: fade-in-right 0.5s 0.7s both;
 
-    button {
-      background-image: linear-gradient(to left, var(--sec-color), var(--pri-color));
-      border: none;
-      cursor: pointer;
-      font-size: var(--s-text);
+      span {
+        background-image: linear-gradient(to left, var(--sec-color), var(--pri-color));
+        background-clip: text;
+        color: transparent;
+        font-family: var(--heading);
+        font-weight: 700;
+      }
+    }
+
+    .buttons {
+      margin-top: 30px;
+      width: 100%;
       display: flex;
-      align-items: center;
-      flex-basis: min(150px, 100%);
-      max-width: 150px;
-      flex-grow: 1;
       justify-content: center;
-      padding: 5px 10px;
-      border-radius: 5px;
+      flex-wrap: wrap;
       gap: 10px;
 
-      svg {
-        fill: var(--color);
-        width: var(--text);
+      button {
+        background-image: linear-gradient(to left, var(--sec-color), var(--pri-color));
+        border: none;
+        cursor: pointer;
+        font-size: var(--s-text);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        flex-basis: min(150px, 100%);
+        max-width: 150px;
+        flex-grow: 1;
+        justify-content: center;
+        padding: 5px 10px;
+        border-radius: 5px;
+        gap: 10px;
+
+        svg {
+          fill: var(--accent);
+          width: var(--text);
+        }
       }
     }
   }
