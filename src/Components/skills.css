@@ -1,0 +1,43 @@
+#skills {
+  background-color: var(--border);
+  color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+
+  h2 {
+    font-size: var(--h2);
+    font-family: var(--heading);
+  }
+
+  .grid {
+    display: grid;
+    justify-content: center;
+    width: 100%;
+    gap: 20px;
+    padding: 0 20px;
+    margin: auto;
+    grid-template-columns: repeat(auto-fit, 120px);
+
+    article {
+      font-family: var(--mono);
+      background-color: var(--bg);
+      color: var(--border);
+      aspect-ratio: 1/1;
+      display: flex;
+      border-radius: 5px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: var(--text);
+
+      svg {
+        fill: var(--border);
+        height: 40px;
+      }
+    }
+  }
+}
