@@ -43,6 +43,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: (i * 2) / 10 + 0.9 }}
+              key={i}
             >
               <Svg />
               {text}

@@ -1,14 +1,16 @@
 :root {
-  --color: #000;
+  --color: #333;
   --color-h: #08060d;
-  --bg: #eee;
-  --sec-bg: #bbb;
+  --bg: #fff;
+  --sec-bg: #aaa;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
   --accent-bg: rgba(116, 83, 141, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
   --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --inner-shadow:
+    rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset;
 
   --pri-color: #f70;
   --sec-color: #f20;
@@ -18,13 +20,14 @@
   --heading: 'Space-Grotesk', sans-serif;
   --mono: 'Geist-Mono', monospace;
 
+  --x-big: clamp(3rem, 10dvw, 5rem);
   --h1: clamp(2rem, 8dvw, 3.5rem);
   --h2: clamp(1.5rem, 7dvw, 3rem);
   --h3: clamp(1.2rem, 5.5dvw, 2rem);
   --b-text: clamp(1rem, 4dvw, 1.5rem);
-  --text: clamp(0.8rem, 3.5dvw, 1.1rem);
+  --text: clamp(0.8rem, 3.1dvw, 1.1rem);
   --s-text: clamp(0.6rem, 3dvw, 0.9rem);
-  --xs-text: clamp(0.4rem, 2dvw, 0.7rem);
+  --xs-text: clamp(0.4rem, 2.2dvw, 0.7rem);
 
   color-scheme: light dark;
   color: var(--text);
@@ -38,16 +41,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color: #f3f4f6;
+    --color: #eee;
     --color-h: #f3f4f6;
     --bg: #16171d;
-    --sec-bg: #2e303a;
+    --sec-bg: #32363f;
     --border: #2e303a;
     --code-bg: #1f2028;
     --accent-bg: rgba(192, 132, 252, 0.15);
     --accent-border: rgba(192, 132, 252, 0.5);
     --social-bg: rgba(47, 48, 58, 0.5);
     --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    --inner-shadow:
+      rgb(5, 6, 8) 3px 3px 6px 0px inset, rgba(20, 23, 28, 0.5) -3px -3px 6px 1px inset;
   }
 }
 
