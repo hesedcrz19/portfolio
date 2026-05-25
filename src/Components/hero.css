@@ -1,11 +1,12 @@
-#hero {
+#about {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
   min-height: 600px;
-  position: relative;
-  padding: 50px 20px;
+  padding: 120px 15px;
+  min-height: min(800px, 100dvh);
 
   &::after,
   &::before {
@@ -24,7 +25,7 @@
   &::before {
     width: 30px;
     right: calc(50% + 210px);
-    animation: grow-y 1s 0.2s both;
+    animation: grow-y 1s 0.4s both;
     z-index: -1;
   }
 
@@ -40,15 +41,16 @@
   }
 
   .hero-content {
-    backdrop-filter: blur(15px);
-    box-shadow: var(--shadow);
-    padding: 70px 40px;
+    background-color: var(--bg-blur);
+    backdrop-filter: blur(8px);
+    padding: 35px 20px;
     border-radius: 20px;
     width: 100%;
     max-width: 800px;
-    min-height: 400px;
+    min-height: 380px;
     place-content: center;
-    animation: appear 0.5s both;
+    box-shadow: var(--shadow);
+    animation: appear 0.3s both;
 
     h1 {
       background-image: linear-gradient(330deg, var(--sec-color), var(--pri-color));
@@ -70,11 +72,10 @@
       font-family: var(--font);
       margin: auto;
       text-wrap: pretty;
-      margin-top: 30px;
+      margin-top: 20px;
       padding: 10px;
       width: 650px;
       max-width: 100%;
-      backdrop-filter: blur(8px);
       animation: fade-in-right 0.5s 0.7s both;
 
       span {
@@ -86,36 +87,48 @@
       }
     }
 
-    .buttons {
-      margin-top: 30px;
-      width: 100%;
+    .links {
+      margin-top: 50px;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 15px;
 
-      button {
-        background-image: linear-gradient(330deg, var(--sec-color), var(--pri-color));
-        border: none;
-        cursor: pointer;
-        font-size: var(--s-text);
-        color: var(--accent);
-        display: flex;
-        align-items: center;
-        flex-basis: min(50px, 100%);
-        max-width: 120px;
-        flex-grow: 1;
-        justify-content: center;
-        padding: 5px 10px;
-        border-radius: 5px;
-        gap: 10px;
-        text-wrap: nowrap;
+      div {
+        flex-basis: 120px;
 
-        svg {
-          fill: var(--accent);
-          width: var(--text);
+        .link {
+          display: flex;
+          gap: 10px;
+          justify-content: center;
+          background-image: linear-gradient(330deg, var(--sec-color), var(--pri-color));
+          padding: 5px 10px;
+          border-radius: 5px;
+          font-size: var(--text);
+          color: var(--accent);
+          text-wrap: nowrap;
+          text-decoration: none;
+          transition: scale 0.1s;
+
+          svg {
+            width: var(--s-text);
+            fill: var(--accent);
+          }
+
+          &:hover {
+            scale: 1.05;
+          }
         }
       }
     }
+  }
+}
+
+@keyframes shadow {
+  from {
+    box-shadow: none;
+  }
+  to {
+    box-shadow: var(--shadow);
   }
 }

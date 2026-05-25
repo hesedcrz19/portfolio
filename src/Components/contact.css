@@ -1,0 +1,102 @@
+#contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  background-color: var(--sec-bg);
+  padding: 60px 20px;
+  font-family: var(--font);
+  font-size: var(--text);
+
+  h2 {
+    font-family: var(--heading);
+    color: var(--bg);
+    font-size: var(--h2);
+    text-align: center;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 600px;
+
+    a {
+      max-width: 250px;
+      flex: 1;
+      text-decoration: none;
+      color: var(--sec-bg);
+      background-color: var(--bg);
+      padding: 8px 13px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition:
+        background-color 0.1s,
+        color 0.1s;
+
+      svg {
+        width: var(--text);
+        fill: var(--sec-bg);
+        transition: fill 0.1s;
+      }
+
+      &:hover {
+        background-color: var(--pri-color);
+        color: var(--accent-color);
+
+        svg {
+          fill: var(--accent-color);
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 550px) {
+    .links {
+      max-width: 290px;
+    }
+  }
+
+  .info {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    padding: 0 20px;
+
+    p {
+      font-size: var(--text);
+      color: var(--bg);
+      display: flex;
+      gap: 8px;
+
+      .pasteClipboard-container {
+        position: relative;
+
+        svg {
+          width: var(--text);
+          fill: var(--bg);
+          cursor: pointer;
+        }
+
+        .toast {
+          position: absolute;
+          top: -20px;
+          left: 50%;
+          translate: -50% -50%;
+          background-color: var(--color);
+          font-size: var(--s-text);
+          color: var(--bg);
+          padding: 5px;
+          border-radius: 5px;
+        }
+      }
+    }
+  }
+}

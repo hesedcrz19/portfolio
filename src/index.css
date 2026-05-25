@@ -1,17 +1,4 @@
 :root {
-  --color: #333;
-  --color-h: #08060d;
-  --bg: #fff;
-  --sec-bg: #aaa;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent-bg: rgba(116, 83, 141, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-  --inner-shadow:
-    rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset;
-
   --pri-color: #f70;
   --sec-color: #f20;
   --accent: #f3f4f6;
@@ -20,7 +7,7 @@
   --heading: 'Space-Grotesk', sans-serif;
   --mono: 'Geist-Mono', monospace;
 
-  --x-big: clamp(3rem, 10dvw, 5rem);
+  --x-big: clamp(4rem, 10dvw, 5rem);
   --h1: clamp(2rem, 8dvw, 3.5rem);
   --h2: clamp(1.5rem, 7dvw, 3rem);
   --h3: clamp(1.2rem, 5.5dvw, 2rem);
@@ -37,23 +24,30 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color: #eee;
-    --color-h: #f3f4f6;
-    --bg: #16171d;
-    --sec-bg: #32363f;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-    --inner-shadow:
-      rgb(5, 6, 8) 3px 3px 6px 0px inset, rgba(20, 23, 28, 0.5) -3px -3px 6px 1px inset;
-  }
+:root {
+  --color: #222;
+  --color-h: #08060d;
+  --bg: #f4f4f4;
+  --sec-bg: #a0a0a0;
+  --border: #e5e4e7;
+  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --inner-shadow:
+    rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset;
+  --bg-blur: #f4f4f455;
+}
+
+:root[data-scheme='dark'] {
+  --color: #eee;
+  --color-h: #aaa;
+  --bg: #16171d;
+  --sec-bg: #3d4049;
+  --border: #2e303a;
+  --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  --inner-shadow: rgb(5, 6, 8) 3px 3px 6px 0px inset, rgba(20, 23, 28, 0.5) -3px -3px 6px 1px inset;
+  --bg-blur: #16171d55;
 }
 
 * {
@@ -65,5 +59,8 @@
 body {
   max-width: 1500px;
   margin: auto;
-  overflow-x: clip;
+}
+
+main {
+  min-height: min(100dvh, 1500px);
 }

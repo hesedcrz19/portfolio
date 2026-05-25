@@ -1,0 +1,25 @@
+#page404 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 600px;
+  padding: 120px 15px;
+  min-height: min(800px, 100dvh);
+  color: var(--color);
+  gap: 15px;
+  font-size: var(--text);
+
+  h1 {
+    font-size: var(--h1);
+  }
+
+  a {
+    background-image: linear-gradient(330deg, var(--sec-color), var(--pri-color));
+    padding: 5px 10px;
+    color: var(--accent);
+    text-decoration: none;
+    border-radius: 5px;
+  }
+}

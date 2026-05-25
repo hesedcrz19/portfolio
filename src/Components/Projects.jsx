@@ -1,22 +1,12 @@
 import './projects.css';
-import image from '../assets/website-image.jpg';
 import { motion } from 'motion/react';
-import { SKILLS_LIST } from '../const';
-
-const technologies1 = [
-  'CSS',
-  'JavaScript',
-  'React',
-  'Zustand',
-  'React router',
-  'NodeJs',
-  'Express',
-];
-const technologiesList1 = SKILLS_LIST.filter((technology) =>
-  technologies1.includes(technology.text),
-);
+import { Project } from './Project';
+import { PROJECTS } from '../consts/projectsConst.js';
+import { useTrans } from '@/hooks/useTrans';
 
 export default function Projects() {
+  const { t } = useTrans();
+
   return (
     <section id="projects">
       <motion.div
@@ -46,38 +36,12 @@ export default function Projects() {
         }}
         viewport={{ once: true }}
       >
-        Projects
+        {t('projects.projects')}
       </motion.h2>
 
-      <motion.article
-        className="project"
-        initial={{ opacity: 0, scale: 0.7 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3 }}
-        viewport={{ once: true }}
-      >
-        <header>
-          <h3>FakeStore</h3>
-          <p className="description">
-            Find the product that you want, filter by title, category or price and order the
-            products by price.
-          </p>
-        </header>
-        <div className="technologies">
-          Technologies:
-          <ul>
-            {technologiesList1.map(({ text, color, accent, Svg }, i) => (
-              <li style={{ '--icon-color': color, '--accent': accent }} key={i}>
-                {text}
-                <Svg aria-hidden />
-              </li>
-            ))}
-          </ul>
-        </div>
-        <a href="">
-          <img src={image} alt="" />
-        </a>
-      </motion.article>
+      {PROJECTS.map(({ title, description, techs, image }, i) => (
+        <Project key={i} title={title} description={description} image={image} techs={techs} />
+      ))}
     </section>
   );
 }

@@ -10,7 +10,7 @@ import {
   VITE_SVG,
   VITEST_SVG,
   ZUSTAND_SVG,
-} from './Components/icons.jsx';
+} from '../components/icons.jsx';
 
 export const SKILLS = {
   frontEnd: [
@@ -30,13 +30,13 @@ export const SKILLS = {
       Svg: JS_SVG,
       text: 'JavaScript',
       color: '#F0DB4F',
-      accent: '#222',
+      accent: '#fff',
     },
     {
       Svg: REACT_SVG,
       text: 'React',
       color: '#61DBFB',
-      accent: '#222',
+      accent: '#444',
     },
   ],
   backEnd: [
@@ -70,7 +70,7 @@ export const SKILLS = {
       Svg: VITEST_SVG,
       text: 'Vitest',
       color: '#EBB02D',
-      accent: '#222',
+      accent: '#eee',
     },
     {
       Svg: ZUSTAND_SVG,
@@ -93,5 +93,3 @@ for (const category in SKILLS) {
   const skills = SKILLS[category];
   SKILLS_LIST = SKILLS_LIST.concat(skills);
 }
-
-console.log(SKILLS_LIST);

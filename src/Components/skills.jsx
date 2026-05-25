@@ -1,73 +1,81 @@
 import './skills.css';
-import { motion } from 'motion/react';
-import { SKILLS } from '../const';
+import { motion, stagger } from 'motion/react';
+import { SKILLS } from '../consts/skillsConst.js';
+import { useTrans } from '@/hooks/useTrans';
 
-const inView = {
-  opacity: 1,
-  scale: 1,
-  transition: {
-    duration: 0.2,
-    opacity: {
-      duration: 0.3,
-    },
+const containerVariants = {
+  hidden: {
+    transition: { delayChildren: stagger(0.05, { from: 'last' }) },
+  },
+  visible: {
+    transition: { delayChildren: stagger(0.05) },
+  },
+};
+const viewport = { once: true, margin: '-100px 0px' };
+const titleVariants = {
+  hidden: {
+    opacity: 0,
+  },
+  visible: {
+    opacity: 1,
+  },
+};
+const iconsVariants = {
+  hidden: {
+    opacity: 0,
+    scale: 0.5,
+    transition: { type: 'spring' },
+  },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { type: 'spring' },
   },
 };
 
-const initial = { opacity: 0, scale: 0.5 };
+const sections = [
+  {
+    label: 'Frontend',
+    skills: SKILLS.frontEnd,
+  },
+  {
+    label: 'Backend',
+    skills: SKILLS.backEnd,
+  },
+  {
+    label: 'skills.others',
+    skills: SKILLS.others,
+  },
+];
 
 export default function Skills() {
+  const { t } = useTrans();
   return (
     <section id="skills">
-      <motion.section
-        className="frontend"
-        initial={initial}
-        whileInView={inView}
-        viewport={{ once: true }}
-      >
-        <h2>Frontend</h2>
-        <div className="grid">
-          {SKILLS.frontEnd.map(({ Svg, text, color }, i) => (
-            <article style={{ '--icon-color': color }} key={i}>
-              <Svg aria-hidden />
-              {text}
-            </article>
-          ))}
-        </div>
-      </motion.section>
-
-      <motion.section
-        className="backend"
-        initial={initial}
-        whileInView={inView}
-        viewport={{ once: true }}
-      >
-        <h2>Backend</h2>
-        <div className="grid">
-          {SKILLS.backEnd.map(({ Svg, text, color }, i) => (
-            <article style={{ '--icon-color': color }} key={i}>
-              <Svg aria-hidden />
-              {text}
-            </article>
-          ))}
-        </div>
-      </motion.section>
-
-      <motion.section
-        className="others"
-        initial={initial}
-        whileInView={inView}
-        viewport={{ once: true }}
-      >
-        <h2>Others</h2>
-        <div className="grid">
-          {SKILLS.others.map(({ Svg, text, color }, i) => (
-            <article style={{ '--icon-color': color }} key={i}>
-              <Svg aria-hidden />
-              {text}
-            </article>
-          ))}
-        </div>
-      </motion.section>
+      {sections.map(({ label, skills }) => (
+        <motion.section
+          key={label}
+          variants={containerVariants}
+          initial={'hidden'}
+          animate={'hidden'}
+          whileInView={'visible'}
+          viewport={viewport}
+        >
+          <motion.h2 variants={titleVariants}>{t(label)}</motion.h2>
+          <div className="grid">
+            {skills.map(({ Svg, text, color, accent }, i) => (
+              <motion.article
+                style={{ '--icon-color': color, '--accent': accent }}
+                variants={iconsVariants}
+                key={i}
+              >
+                <Svg aria-hidden />
+                {text}
+              </motion.article>
+            ))}
+          </div>
+        </motion.section>
+      ))}
     </section>
   );
 }
