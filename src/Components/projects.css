@@ -58,19 +58,34 @@
     gap: 30px;
 
     header {
-      h3 {
-        background-image: linear-gradient(330deg, var(--sec-color), var(--pri-color));
-        background-clip: text;
-        color: transparent;
-        font-size: var(--h3);
-        font-family: var(--mono);
+      .title-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        p {
+          color: var(--color);
+          font-size: var(--s-text);
+          font-family: var(--mono);
+          background-color: var(--sec-color);
+          padding: 5px 10px;
+          border-radius: 15px;
+        }
+
+        h3 {
+          background-image: linear-gradient(330deg, var(--sec-color), var(--pri-color));
+          background-clip: text;
+          color: transparent;
+          font-size: var(--h3);
+          font-family: var(--mono);
+        }
       }
 
       .description {
         color: var(--color);
         font-size: var(--text);
         font-family: var(--font);
-        margin-top: 10px;
+        margin-top: 15px;
       }
     }
 
@@ -111,7 +126,7 @@
     a {
       position: relative;
       display: flex;
-      border-radius: 20px;
+      border-radius: 10px;
 
       &::after {
         content: '';
@@ -124,6 +139,8 @@
 
       img {
         max-width: 100%;
+        aspect-ratio: 1.2/1;
+        object-position: 0;
         object-fit: cover;
         border-radius: inherit;
       }

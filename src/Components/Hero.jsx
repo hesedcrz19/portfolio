@@ -54,11 +54,6 @@ export default function Hero() {
               </Link>
             </motion.div>
           ))}
-          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-            <a href="/text.txt" className="link">
-              PDF
-            </a>
-          </motion.div>
         </div>
       </article>
     </section>

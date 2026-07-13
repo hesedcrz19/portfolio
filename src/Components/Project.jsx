@@ -60,7 +60,7 @@ const imageVariants = {
   },
 };
 
-export function Project({ title, description, techs, image }) {
+export function Project({ title, description, techs, image, url, inDevelopment }) {
   const { t } = useTrans();
   const techsInfo = SKILLS_LIST.filter((tech) => techs.includes(tech.text));
 
@@ -73,7 +73,10 @@ export function Project({ title, description, techs, image }) {
       viewport={{ once: true, margin: '-100px 0px' }}
     >
       <header>
-        <motion.h3 variants={titleVariants}>{title}</motion.h3>
+        <motion.div className="title-container" variants={titleVariants}>
+          <h3>{title}</h3>
+          {inDevelopment ?? <p>{t('projects.inDevelopment')}</p>}
+        </motion.div>
         <motion.p className="description" variants={titleVariants}>
           {t(description)}
         </motion.p>
@@ -93,7 +96,7 @@ export function Project({ title, description, techs, image }) {
           ))}
         </ul>
       </motion.div>
-      <a href="">
+      <a href={url} target="_blank" rel="noopener noreferrer">
         <motion.img src={image} alt={title} variants={imageVariants} />
       </a>
     </motion.article>

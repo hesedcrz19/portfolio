@@ -39,8 +39,15 @@ export default function Projects() {
         {t('projects.projects')}
       </motion.h2>
 
-      {PROJECTS.map(({ title, description, techs, image }, i) => (
-        <Project key={i} title={title} description={description} image={image} techs={techs} />
+      {PROJECTS.map(({ title, description, techs, image, url }, i) => (
+        <Project
+          key={i}
+          title={title}
+          description={description}
+          image={image}
+          techs={techs}
+          url={url}
+        />
       ))}
     </section>
   );

@@ -23,6 +23,7 @@ export const spanishTrans = {
   },
   projects: {
     projects: 'Proyectos',
+    inDevelopment: 'En desarrollo',
     project1: {
       description:
         'E-commerce responsive con filtros, paginación y modificación de API para paginación mejorada, nuevos filtros y nuevas características de los productos.',
