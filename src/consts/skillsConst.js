@@ -10,7 +10,7 @@ import {
   VITE_SVG,
   VITEST_SVG,
   ZUSTAND_SVG,
-} from '../components/icons.jsx';
+} from '../components/Icons.jsx';
 
 export const SKILLS = {
   frontEnd: [
