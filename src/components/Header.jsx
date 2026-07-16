@@ -1,6 +1,6 @@
 import './header.css';
-import { LANGUAGES } from '@/consts/languagesConst.js';
-import { SCHEMES } from '@/consts/schemesConst.js';
+import { LANGUAGES_TEXT, LANGUAGES_LIST } from '@/consts/languagesConst.js';
+import { SCHEMES_LIST, SCHEMES_TEXT } from '@/consts/schemesConst.js';
 import { motion } from 'motion/react';
 import { stagger } from 'motion';
 import { Link, useLocation, useNavigate } from 'react-router';
@@ -57,17 +57,13 @@ export default function Header() {
   const { lang } = useLang();
   const { scheme, newScheme } = useScheme();
 
-  const actualScheme = scheme === SCHEMES.DARK ? t('header.dark') : t('header.light');
-
   const setNewLang = (e, lang) => {
-    e.stopPropagation();
     const newPath = `/${lang}/${pathname.split('/').slice(2).join('/')}`;
     navigate(newPath);
     setLangOpen(false);
   };
 
   const changeScheme = (e, scheme) => {
-    e.stopPropagation();
     newScheme(scheme);
     setSchemeOpen(false);
   };
@@ -77,22 +73,28 @@ export default function Header() {
       <nav>
         <motion.ul variants={ulVariants} initial={'hidden'} animate={'visible'}>
           <motion.li variants={linkVariants}>
-            <motion.button
-              className="lang"
+            <motion.div
               variants={configVariants}
               initial={schemeOpen ? 'visible' : 'hidden'}
               animate={langOpen ? 'visible' : 'hidden'}
               whileHover={'visible'}
-              onClick={() => {
-                setLangOpen((prev) => !prev);
-              }}
             >
-              {lang === LANGUAGES.SPANISH ? 'Español' : 'English'}
+              <button
+                className="lang"
+                onClick={() => {
+                  setLangOpen((prev) => !prev);
+                }}
+              >
+                {t(LANGUAGES_TEXT[lang])}
+              </button>
               <motion.ul className="lang-popup" variants={configPopupVariants}>
-                <button onClick={(e) => setNewLang(e, LANGUAGES.SPANISH)}>Español</button>
-                <button onClick={(e) => setNewLang(e, LANGUAGES.ENGLISH)}>English</button>
+                {LANGUAGES_LIST.map(([lang, text]) => (
+                  <button onClick={(e) => setNewLang(e, lang)} key={lang}>
+                    {t(text)}
+                  </button>
+                ))}
               </motion.ul>
-            </motion.button>
+            </motion.div>
           </motion.li>
 
           {links.map(({ href, label }, i) => {
@@ -104,22 +106,28 @@ export default function Header() {
           })}
 
           <motion.li className="scheme" variants={linkVariants}>
-            <motion.button
-              className="scheme"
+            <motion.div
               variants={configVariants}
               initial={schemeOpen ? 'visible' : 'hidden'}
               animate={schemeOpen ? 'visible' : 'hidden'}
               whileHover={'visible'}
-              onClick={() => {
-                setSchemeOpen((prev) => !prev);
-              }}
             >
-              {actualScheme}
+              <button
+                className="scheme"
+                onClick={() => {
+                  setSchemeOpen((prev) => !prev);
+                }}
+              >
+                {t(SCHEMES_TEXT[scheme])}
+              </button>
               <motion.ul className="scheme-popup" variants={configPopupVariants}>
-                <button onClick={(e) => changeScheme(e, SCHEMES.DARK)}>{t('header.dark')}</button>
-                <button onClick={(e) => changeScheme(e, SCHEMES.LIGHT)}>{t('header.light')}</button>
+                {SCHEMES_LIST.map(([scheme, text]) => (
+                  <button onClick={(e) => changeScheme(e, scheme)} key={scheme}>
+                    {t(text)}
+                  </button>
+                ))}
               </motion.ul>
-            </motion.button>
+            </motion.div>
           </motion.li>
         </motion.ul>
       </nav>

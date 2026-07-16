@@ -7,7 +7,6 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<MainLayout />}>
-        <Route index element={<Page404 />} />
         <Route path=":lang/:id?" element={<Home />} />
         <Route path=":lang/:id?/*" element={<Page404 />} />
       </Route>

@@ -7,6 +7,13 @@ export const LANGUAGES = {
   DEFAULT: 'en',
 };
 
+export const LANGUAGES_TEXT = {
+  [LANGUAGES.SPANISH]: 'languages.spanish',
+  [LANGUAGES.ENGLISH]: 'languages.english',
+};
+
+export const LANGUAGES_LIST = Object.entries(LANGUAGES_TEXT);
+
 export const TRANSLATIONS = {
   [LANGUAGES.SPANISH]: spanishTrans,
   [LANGUAGES.ENGLISH]: englishTrans,

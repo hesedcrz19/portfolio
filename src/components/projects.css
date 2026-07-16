@@ -63,21 +63,21 @@
         align-items: center;
         justify-content: space-between;
 
-        p {
-          color: var(--color);
-          font-size: var(--s-text);
-          font-family: var(--mono);
-          background-color: var(--sec-color);
-          padding: 5px 10px;
-          border-radius: 15px;
-        }
-
         h3 {
           background-image: linear-gradient(330deg, var(--sec-color), var(--pri-color));
           background-clip: text;
           color: transparent;
           font-size: var(--h3);
           font-family: var(--mono);
+        }
+
+        p {
+          color: var(--accent);
+          font-size: var(--s-text);
+          font-family: var(--font);
+          background-color: var(--sec-color);
+          padding: 5px 10px;
+          border-radius: 6px;
         }
       }
 
@@ -123,26 +123,81 @@
       }
     }
 
-    a {
+    .img-container {
       position: relative;
       display: flex;
       border-radius: 10px;
-
-      &::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background-color: #0002;
-        z-index: 1000;
-        border-radius: inherit;
-      }
+      z-index: -1;
 
       img {
+        z-index: 100;
         max-width: 100%;
         aspect-ratio: 1.2/1;
         object-position: 0;
         object-fit: cover;
         border-radius: inherit;
+        z-index: -1;
+      }
+
+      .img-layer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #0000;
+        inset: 0;
+        border-radius: inherit;
+        position: absolute;
+        transition: background-color 0.2s;
+
+        &:hover,
+        &:focus-within {
+          background-color: #0008;
+
+          .img-links {
+            opacity: 1;
+            translate: 0 0;
+          }
+        }
+
+        .img-links {
+          display: flex;
+          gap: 20px;
+          opacity: 0;
+          list-style: none;
+          translate: 0 10px;
+          transition:
+            translate 0.1s,
+            opacity 0.1s;
+
+          li {
+            width: 100px;
+
+            a {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              gap: 5px;
+              width: 100%;
+              text-decoration: none;
+              padding: 5px 10px;
+              border-radius: 50px;
+              font-size: var(--text);
+              font-family: var(--font);
+              color: var(--accent);
+              border: 2px solid var(--accent);
+              font-weight: 300;
+
+              &:hover {
+                opacity: 0.75;
+              }
+
+              svg {
+                fill: var(--accent);
+                width: var(--text);
+              }
+            }
+          }
+        }
       }
     }
   }

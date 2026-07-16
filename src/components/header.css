@@ -20,6 +20,7 @@
         list-style: none;
         text-wrap: nowrap;
         display: flex;
+        position: relative;
 
         a,
         button {
@@ -38,33 +39,31 @@
 
           &.lang {
             border-right: 2px solid var(--border);
-            position: relative;
           }
 
           &.scheme {
             border-left: 2px solid var(--border);
-            position: relative;
           }
+        }
 
-          .lang-popup,
-          .scheme-popup {
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            translate: -50% 0;
-            display: flex;
-            flex-direction: column;
-            font-size: var(--s-text);
-            box-shadow: var(--shadow);
-            backdrop-filter: blur(5px);
-            background-color: var(--bg-blur);
-            padding: 0;
+        .lang-popup,
+        .scheme-popup {
+          position: absolute;
+          top: 100%;
+          left: 50%;
+          translate: -50% 0;
+          display: flex;
+          flex-direction: column;
+          font-size: var(--s-text);
+          box-shadow: var(--shadow);
+          backdrop-filter: blur(5px);
+          background-color: var(--bg-blur);
+          padding: 0;
 
-            button {
-              padding: 8px 10px;
-              color: var(--color);
-              text-align: center;
-            }
+          button {
+            padding: 8px 10px;
+            color: var(--color);
+            text-align: center;
           }
         }
       }

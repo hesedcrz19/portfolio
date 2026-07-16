@@ -1,11 +1,17 @@
 export const spanishTrans = {
+  languages: {
+    spanish: 'Español',
+    english: 'Inglés',
+  },
+  schemes: {
+    light: 'Claro',
+    dark: 'Oscuro',
+  },
   header: {
     aboutMe: 'Sobre mí',
     skills: 'Habilidades',
     projects: 'Proyectos',
     contactMe: 'Contáctame',
-    light: 'Claro',
-    dark: 'Oscuro',
   },
   hero: {
     h1: 'José Hesed Cruz Hernández',
@@ -15,7 +21,8 @@ export const spanishTrans = {
       ['designUX-UI']: 'diseño UX/UI',
       after: ' al que le apasiona crear interfaces modernas y responsivas.',
     },
-    projects: 'Proyectos',
+    seeCV: 'Ver CV',
+    downloadCV: 'Descargar CV',
     contactMe: 'Contáctame',
   },
   skills: {
@@ -26,7 +33,7 @@ export const spanishTrans = {
     inDevelopment: 'En desarrollo',
     project1: {
       description:
-        'E-commerce responsive con filtros, paginación y modificación de API para paginación mejorada, nuevos filtros y nuevas características de los productos.',
+        'Aplicación full stack de e-commerce desarrollado con React y Node.js, enfocada en rendimiento, diseño responsivo y una experiencia intuitiva y fluida para el usuario mediante filtros, búsqueda y paginación.',
     },
     technologies: 'Tecnologías',
   },

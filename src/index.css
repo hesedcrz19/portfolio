@@ -30,10 +30,10 @@
 :root {
   --color: #222;
   --color-h: #08060d;
-  --bg: #f4f4f4;
-  --sec-bg: #a0a0a0;
+  --bg: #e0e2e4;
+  --sec-bg: #888;
   --border: #e5e4e7;
-  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --shadow: rgba(0, 0, 0, 0.2) 0 10px 15px -3px, rgba(0, 0, 0, 0.1) 0 4px 6px -2px;
   --inner-shadow:
     rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset;
   --bg-blur: #f4f4f455;
