@@ -4,6 +4,7 @@ import {
   GIT_SVG,
   HTML_SVG,
   JS_SVG,
+  TS_SVG,
   NODE_SVG,
   REACT_ROUTER_SVG,
   REACT_SVG,
@@ -31,6 +32,12 @@ export const SKILLS = {
       text: 'JavaScript',
       color: '#F0DB4F',
       accent: '#fff',
+    },
+    {
+      Svg: TS_SVG,
+      text: 'Typescript',
+      color: '#3178C6',
+      accent: '#eee',
     },
     {
       Svg: REACT_SVG,

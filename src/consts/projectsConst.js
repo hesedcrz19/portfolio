@@ -4,7 +4,7 @@ export const PROJECTS = [
   {
     title: 'Trending Market',
     description: 'projects.project1.description',
-    techs: ['CSS', 'JavaScript', 'React', 'Zustand', 'React router', 'NodeJs', 'Express'],
+    techs: ['CSS', 'Typescript', 'React', 'Zustand', 'React router', 'NodeJs', 'Express'],
     image: image1,
     webUrl: 'https://trendingmarket.vercel.app/products',
     gitHubUrl: 'https://github.com/hesedcrz19/trending-market',
